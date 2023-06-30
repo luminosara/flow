@@ -20,7 +20,13 @@ enum TypographyScope {
   Global,
 }
 
-const typefaces = ['default', 'sans-serif', 'serif']
+const typefaces = [
+  'default', 
+  'sans-serif', 
+  'serif', 
+  '霞鹜文楷 屏幕阅读版', 
+  'Adobe Caslon Pro', 
+]
 
 export const TypographyView: React.FC<PaneViewProps> = (props) => {
   const { focusedBookTab } = useReaderSnapshot()
