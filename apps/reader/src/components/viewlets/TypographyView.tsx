@@ -22,6 +22,7 @@ enum TypographyScope {
   Global,
 }
 
+
 export const TypographyView: React.FC<PaneViewProps> = (props) => {
   const { focusedBookTab } = useReaderSnapshot()
   const [settings, setSettings] = useSettings()
