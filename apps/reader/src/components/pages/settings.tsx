@@ -9,15 +9,18 @@ import {
   useForceRender,
   useTranslation,
 } from '@flow/reader/hooks'
+import { localeNames } from '@flow/reader/locales'
+import { useSettings } from '@flow/reader/state'
 import { dbx, mapToToken, OAUTH_SUCCESS_MESSAGE } from '@flow/reader/sync'
 
 import { Button } from '../Button'
-import { Select } from '../Form'
+import { Checkbox, Select } from '../Form'
 import { Page } from '../Page'
 
 export const Settings: React.FC = () => {
   const { scheme, setScheme } = useColorScheme()
-  const { asPath, push, locale } = useRouter()
+  const { asPath, push, locale, locales } = useRouter()
+  const [settings, setSettings] = useSettings()
   const t = useTranslation('settings')
 
   return (
@@ -30,9 +33,11 @@ export const Settings: React.FC = () => {
               push(asPath, undefined, { locale: e.target.value })
             }}
           >
-            <option value="en-US">English</option>
-            <option value="zh-CN">简体中文</option>
-            <option value="ja-JP">日本語</option>
+            {locales?.map((loc) => (
+              <option key={loc} value={loc}>
+                {localeNames[loc] || loc}
+              </option>
+            ))}
           </Select>
         </Item>
         <Item title={t('color_scheme')}>
@@ -46,6 +51,18 @@ export const Settings: React.FC = () => {
             <option value="light">{t('color_scheme.light')}</option>
             <option value="dark">{t('color_scheme.dark')}</option>
           </Select>
+        </Item>
+        <Item title={t('text_selection_menu')}>
+          <Checkbox
+            name={t('text_selection_menu.enable')}
+            checked={settings.enableTextSelectionMenu}
+            onChange={(e) => {
+              setSettings({
+                ...settings,
+                enableTextSelectionMenu: e.target.checked,
+              })
+            }}
+          />
         </Item>
         <Synchronization />
         <Item title={t('cache')}>
